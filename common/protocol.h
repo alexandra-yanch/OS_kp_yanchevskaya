@@ -7,7 +7,6 @@
 #define ROOM_NAME_SIZE 32
 #define BOARD_SIZE 10
 
-/* One atomic request is sent through the server FIFO. */
 typedef enum {
   CONNECT,
   CREATE_GAME,
