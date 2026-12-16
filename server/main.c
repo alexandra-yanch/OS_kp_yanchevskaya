@@ -3,6 +3,7 @@
 
 #include <signal.h>
 #include <stdio.h>
+#include <string.h>
 
 static void handle_signal(int signal_number) {
   (void)signal_number;
@@ -10,10 +11,10 @@ static void handle_signal(int signal_number) {
 }
 
 int main(void) {
-  if (start_server() == -1) {
+  if (start_server() == -1)
     return 1;
-  }
   struct sigaction action;
+  memset(&action, 0, sizeof(action));
   action.sa_handler = handle_signal;
   sigemptyset(&action.sa_mask);
   action.sa_flags = 0;

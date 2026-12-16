@@ -6,5 +6,7 @@ int create_game(const char *room_name);
 int join_game(const char *room_name);
 int get_statistics(void);
 void disconnect_from_server(void);
+void request_client_stop(int signal_number);
+int client_stop_requested(void);
 
 #endif

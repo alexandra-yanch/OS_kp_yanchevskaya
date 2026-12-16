@@ -27,6 +27,7 @@ typedef struct {
   char name[ROOM_NAME_SIZE];
   Player *players[2];
   Board boards[2];
+  int shots[2][BOARD_SIZE][BOARD_SIZE];
   int player_count;
   int current_turn;
   int status;
@@ -50,6 +51,10 @@ GameResult join_room(const char *room_name, Player *player, GameRoom **room);
 GameResult get_player_room(Player *player, GameRoom **room, int *player_index);
 GameResult make_shot(Player *player, int row, int col, int *hit, int *sunk,
                      int *finished);
+GameResult get_player_boards(Player *player,
+                             int own_board[BOARD_SIZE][BOARD_SIZE],
+                             int enemy_board[BOARD_SIZE][BOARD_SIZE]);
+GameResult leave_game(Player *player);
 void disconnect_player(Player *player);
 
 #endif

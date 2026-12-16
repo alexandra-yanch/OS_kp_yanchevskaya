@@ -13,7 +13,9 @@ typedef enum {
   JOIN_GAME,
   GET_STATISTICS,
   GET_TURN,
+  GET_BOARD,
   SHOOT,
+  LEAVE_GAME,
   DISCONNECT
 } MessageType;
 
@@ -42,6 +44,8 @@ typedef struct {
   char text[128];
   int wins;
   int losses;
+  int own_board[BOARD_SIZE][BOARD_SIZE];
+  int enemy_board[BOARD_SIZE][BOARD_SIZE];
 } Response;
 
 #endif
